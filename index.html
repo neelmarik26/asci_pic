@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <title>Mono — turn photos into ASCII art</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span class="brand-icon">::</span> mono</div>
+      <div class="header-note">A little art from your pixels</div>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow">Image to text, in a few clicks</div>
+        <h1>Your photo,<br><span>character by character.</span></h1>
+        <p>Drop in a picture and watch it turn into crisp, old-school ASCII art.</p>
+      </section>
+      <section class="workspace" aria-label="ASCII art converter">
+        <aside class="card control-card">
+          <h2 class="section-title">Your image</h2>
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <span class="upload-icon">↑</span>
+            <strong>Choose an image or drop it here</strong>
+            <small>PNG, JPG, GIF or WebP</small>
+            <span class="file-name" id="fileName"></span>
+          </label>
+          <input id="fileInput" type="file" accept="image/*">
+          <button class="primary process-button" id="process" disabled>Remove background &amp; convert</button>
+          <p class="process-hint">Local color-based cutout. Simple backgrounds work best.</p>
+          <div class="settings">
+            <h2 class="section-title">Tune the result</h2>
+            <div class="setting">
+              <div class="setting-top"><label for="sensitivity">Background sensitivity</label><span id="sensitivityValue">65</span></div>
+              <input id="sensitivity" type="range" min="25" max="130" value="65">
+            </div>
+            <div class="setting">
+              <div class="setting-top"><label for="width">Character width</label><span id="widthValue">100</span></div>
+              <input id="width" type="range" min="50" max="180" value="100">
+            </div>
+            <div class="setting">
+              <div class="setting-top"><label for="contrast">Contrast</label><span id="contrastValue">1.2</span></div>
+              <input id="contrast" type="range" min="0.6" max="2.2" step="0.1" value="1.2">
+            </div>
+            <div class="toggle-row"><label for="invert">Invert brightness</label><label class="toggle"><input
+                  id="invert" type="checkbox"><span></span></label></div>
+          </div>
+          <div class="button-row">
+            <button class="primary" id="download" disabled>↓ &nbsp; Save .txt</button>
+            <button id="copy" disabled>Copy art</button>
+          </div>
+          <button class="process-button result-button" id="viewResult" hidden>Open full portrait ↗</button>
+        </aside>
+        <section class="card preview-card" aria-label="ASCII preview">
+          <div class="preview-head">
+            <h2 class="section-title">Live preview</h2><span class="status" id="status">Waiting for an image</span>
+          </div>
+          <div class="preview" id="preview">
+            <div class="empty" id="empty">
+              <div class="empty-art"> .--.
+                .' '.
+                / .--. \
+                | ( ) |
+                \ '--' /
+                '. .'
+                '--' </div><strong>Your art will show up here</strong>
+              <p>Upload a photo to create your first ASCII portrait.</p>
+            </div>
+            <pre id="ascii" aria-label="Generated ASCII art"></pre>
+          </div>
+        </section>
+      </section>
+      <div class="footer"><span>Everything happens right here in your browser.</span><span>Tip: portraits and
+          high-contrast photos work beautifully.</span></div>
+    </main>
+  </div>
+  <canvas id="canvas" hidden></canvas>
+  <script src="script.js" defer></script>
+</body>
+
+</html>

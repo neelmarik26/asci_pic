@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090c">
+  <title>Your ASCII portrait — Mono</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="result-page">
+  <canvas id="portraitCanvas" aria-label="Full-screen interactive ASCII portrait"></canvas>
+  <div class="portrait-glow" id="portraitGlow" aria-hidden="true"></div>
+  <header class="portrait-toolbar">
+    <a class="brand brand-link" href="index.html"><span class="brand-icon">::</span> mono</a>
+    <div class="portrait-actions">
+      <span class="portrait-caption">ASCII PORTRAIT</span>
+      <a class="back-link" href="index.html">← Edit</a>
+      <button class="primary" id="saveResult" disabled>↓ &nbsp; Save .txt</button>
+    </div>
+  </header>
+  <div class="portrait-help" id="resultStatus">Move your pointer through the portrait</div>
+  <div class="result-empty" id="resultEmpty">Your portrait will appear here after processing.</div>
+  <script src="script.js" defer></script>
+</body>
+</html>
